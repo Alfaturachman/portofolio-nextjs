@@ -94,9 +94,29 @@ function tokenize(html: string): Token[] {
     return tokens;
 }
 
+export function isSafeUrl(url: string): boolean {
+    const trimmed = url.trim();
+    if (!trimmed) return false;
+    if (trimmed.startsWith('#')) return true;
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+    try {
+        const parsed = new URL(trimmed);
+        return (
+            parsed.protocol === 'http:' ||
+            parsed.protocol === 'https:' ||
+            parsed.protocol === 'mailto:'
+        );
+    } catch {
+        return false;
+    }
+}
+
+const DROP_CONTENT_TAGS = new Set(['script', 'style']);
+
 function buildTree(
     tokens: Token[],
     index = 0,
+    closingTag?: string,
 ): { nodes: React.ReactNode[]; nextIndex: number } {
     const nodes: React.ReactNode[] = [];
     let i = index;
@@ -110,19 +130,41 @@ function buildTree(
             continue;
         }
 
-        if (token.closing || !ALLOWED_TAGS.has(token.name)) {
-            break;
+        if (token.closing) {
+            if (closingTag && token.name === closingTag) {
+                break;
+            }
+            i++;
+            continue;
+        }
+
+        if (!ALLOWED_TAGS.has(token.name)) {
+            if (DROP_CONTENT_TAGS.has(token.name) && !token.selfClosing) {
+                const dropTag = token.name;
+                i++;
+                while (i < tokens.length) {
+                    const t = tokens[i];
+                    if (t.type === 'tag' && t.closing && t.name === dropTag) {
+                        i++;
+                        break;
+                    }
+                    i++;
+                }
+                continue;
+            }
+            i++;
+            continue;
         }
 
         if (token.selfClosing) {
-            const el = createElement(token, []);
+            const el = createElement(token, [], i);
             if (el) nodes.push(el);
             i++;
             continue;
         }
 
-        const result = buildTree(tokens, i + 1);
-        const el = createElement(token, result.nodes);
+        const result = buildTree(tokens, i + 1, token.name);
+        const el = createElement(token, result.nodes, i);
         if (el) nodes.push(el);
         i = result.nextIndex + 1;
     }
@@ -133,22 +175,22 @@ function buildTree(
 function createElement(
     token: TagToken,
     children: React.ReactNode[],
+    key: number,
 ): React.ReactNode {
-    const props: Record<string, any> = {};
-    if (token.attrs.href) props.href = token.attrs.href;
+    const props: Record<string, string | number> = { key };
+    if (token.attrs.href && isSafeUrl(token.attrs.href)) {
+        props.href = token.attrs.href;
+    }
     if (token.attrs.target) props.target = token.attrs.target;
     if (token.attrs.rel) props.rel = token.attrs.rel;
     if (token.attrs.class) props.className = token.attrs.class;
     if (token.attrs.id) props.id = token.attrs.id;
-    if (token.attrs.src) props.src = token.attrs.src;
+    if (token.attrs.src && isSafeUrl(token.attrs.src)) {
+        props.src = token.attrs.src;
+    }
     if (token.attrs.alt) props.alt = token.attrs.alt;
-    if (token.attrs.style) props.style = token.attrs.style;
 
-    return React.createElement(
-        token.name,
-        Object.keys(props).length > 0 ? props : null,
-        ...children,
-    );
+    return React.createElement(token.name, props, ...children);
 }
 
 export default function SafeHtml({ html }: { html: string }) {

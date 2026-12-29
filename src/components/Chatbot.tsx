@@ -7,13 +7,14 @@ import {
     useCallback,
     type ReactNode,
 } from 'react';
+import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes, faPaperPlane } from '@fortawesome/free-solid-svg-icons';
 import { useChatbot } from '@/lib/chatbot-context';
 import { useI18n } from '@/lib/i18n/i18n-context';
 
 const urlRegex = /(https?:\/\/[^\s]+)/g;
-const pathRegex = /(\/(?:portfolio|blog)\/[^\s\.,;:!?)]+)/g;
+const pathRegex = /(\/(?:projects|portfolio|blog|certificates)\/[^\s\.,;:!?)]+)/g;
 // ponytail: markdown cleanup covers the formats the LLM is instructed not to emit (**bold**, `code`, [text](url), headings, bullets); exotic syntax passes through.
 const mdLinkRegex = /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g;
 
@@ -153,7 +154,7 @@ export default function Chatbot() {
             panel.removeEventListener('keydown', trapFocus);
             document.removeEventListener('keydown', handleKeyDown);
         };
-    }, [isOpen, trapFocus]);
+    }, [isOpen, trapFocus, setIsOpen]);
 
     const autoResize = () => {
         const el = inputRef.current;
@@ -255,9 +256,11 @@ export default function Chatbot() {
                         <div className="chatbot-header">
                             <div className="chatbot-header-info">
                                 <div className="chatbot-avatar">
-                                    <img
+                                    <Image
                                         src="/assets/images/logo/mavi-bot-white.svg"
                                         alt="Mavi"
+                                        width={36}
+                                        height={36}
                                     />
                                 </div>
                                 <div>
@@ -281,9 +284,11 @@ export default function Chatbot() {
                         {!chatStarted ? (
                             <div className="chatbot-welcome">
                                 <div className="chatbot-welcome-icon">
-                                    <img
+                                    <Image
                                         src="/assets/images/logo/mavi-bot-white.svg"
                                         alt="Mavi"
+                                        width={48}
+                                        height={48}
                                     />
                                 </div>
                                 <h2 className="chatbot-welcome-title">

@@ -14,11 +14,6 @@ export default function ImagePreview({
     children: React.ReactNode;
 }) {
     const [open, setOpen] = useState(false);
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
 
     const close = useCallback((e?: React.MouseEvent) => {
         if (e) {
@@ -54,8 +49,7 @@ export default function ImagePreview({
             >
                 {children}
             </div>
-            {mounted &&
-                open &&
+            {open &&
                 createPortal(
                     <div
                         className="modal-overlay open"

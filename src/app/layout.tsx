@@ -1,5 +1,6 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Outfit, Plus_Jakarta_Sans, DM_Sans } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
@@ -76,6 +77,14 @@ export const metadata: Metadata = {
     verification: {
         google: 'google88f30bba93c7888c',
     },
+    icons: {
+        icon: '/assets/images/logo/logo-almavi-black.png',
+    },
+    manifest: '/manifest.json',
+};
+
+export const viewport: Viewport = {
+    themeColor: '#3b5bdb',
 };
 
 export default function RootLayout({
@@ -91,13 +100,6 @@ export default function RootLayout({
             data-scroll-behavior="smooth"
         >
             <head>
-                <link
-                    rel="icon"
-                    type="image/png"
-                    href="/assets/images/logo/logo-almavi-black.png"
-                />
-                <link rel="manifest" href="/manifest.json" />
-                <meta name="theme-color" content="#3b5bdb" />
                 <script
                     dangerouslySetInnerHTML={{
                         __html: `
@@ -161,6 +163,7 @@ export default function RootLayout({
                         </ChatbotProvider>
                     </LanguageProvider>
                 </ThemeProvider>
+                <Analytics />
             </body>
         </html>
     );

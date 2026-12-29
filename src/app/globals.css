@@ -1,14 +1,11 @@
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=clash-display@200,300,400,500,600,700&f[]=general-sans@300,400,500,600,700&display=swap');
 @import '../styles/theme.css';
 @import '../styles/navbar.css';
 @import '../styles/hero.css';
-@import '../styles/about.css';
 @import '../styles/skills.css';
 @import '../styles/experience.css';
 @import '../styles/projects.css';
 @import '../styles/projects-detail.css';
 @import '../styles/certificates.css';
-@import '../styles/contact.css';
 @import '../styles/sections.css';
 @import '../styles/error.css';
 @import '../styles/footer.css';

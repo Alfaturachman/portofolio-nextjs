@@ -44,10 +44,6 @@ const nextConfig: NextConfig = {
             source: '/(.*)',
             headers: [
                 {
-                    key: 'Cache-Control',
-                    value: 'no-store, must-revalidate',
-                },
-                {
                     key: 'X-Frame-Options',
                     value: 'DENY',
                 },
@@ -67,6 +63,15 @@ const nextConfig: NextConfig = {
                 {
                     key: 'Content-Security-Policy',
                     value: csp,
+                },
+            ],
+        },
+        {
+            source: '/api/(.*)',
+            headers: [
+                {
+                    key: 'Cache-Control',
+                    value: 'no-store, must-revalidate',
                 },
             ],
         },

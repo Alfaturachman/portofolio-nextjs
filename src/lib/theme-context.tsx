@@ -4,7 +4,7 @@ import {
     createContext,
     useContext,
     useEffect,
-    useState,
+    useSyncExternalStore,
     type ReactNode,
 } from 'react';
 
@@ -20,27 +20,44 @@ const ThemeContext = createContext<ThemeContextType>({
     toggleTheme: () => {},
 });
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-    const [theme, setTheme] = useState<Theme>('light');
+const listeners = new Set<() => void>();
 
-    useEffect(() => {
-        // HIG: Respect system color scheme preference as default
-        const saved = localStorage.getItem('theme') as Theme;
-        if (saved) {
-            setTheme(saved);
-        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            setTheme('dark');
-        }
-    }, []);
+function readClientTheme(): Theme {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+}
+
+function subscribeTheme(onStoreChange: () => void): () => void {
+    listeners.add(onStoreChange);
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onExternal = () => onStoreChange();
+    mq.addEventListener('change', onExternal);
+    window.addEventListener('storage', onExternal);
+    return () => {
+        listeners.delete(onStoreChange);
+        mq.removeEventListener('change', onExternal);
+        window.removeEventListener('storage', onExternal);
+    };
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+    const theme = useSyncExternalStore<Theme>(
+        subscribeTheme,
+        readClientTheme,
+        () => 'light',
+    );
 
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', theme);
     }, [theme]);
 
     const toggleTheme = () => {
-        const next = theme === 'dark' ? 'light' : 'dark';
-        setTheme(next);
+        const next: Theme = theme === 'dark' ? 'light' : 'dark';
         localStorage.setItem('theme', next);
+        listeners.forEach((fn) => fn());
     };
 
     return (

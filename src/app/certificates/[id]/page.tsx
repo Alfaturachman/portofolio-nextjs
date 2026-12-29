@@ -5,11 +5,9 @@ import { coursesData } from '@/lib/courses';
 import ImagePreview from '@/components/ImagePreview';
 import Breadcrumb from '@/components/Breadcrumb';
 import Tx from '@/components/Tx';
-import CertTitle from '@/components/CertTitle';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
     faExternalLinkAlt,
-    faCertificate,
     faInfoCircle,
     faClock,
 } from '@fortawesome/free-solid-svg-icons';
@@ -54,7 +52,10 @@ export default async function CertificateDetailPage({
                         { label: <Tx k="navbar.certificates" />, href: '/certificates' },
                         {
                             label: (
-                                <CertTitle id={cert.id} fallback={cert.title} />
+                                <Tx
+                                    k={`certificates.specs.${cert.id}`}
+                                    fallback={cert.title}
+                                />
                             ),
                         },
                     ]}
@@ -63,7 +64,10 @@ export default async function CertificateDetailPage({
                 <div className="detail-header-row">
                     <div className="detail-header-info">
                         <h1 className="detail-title">
-                            <CertTitle id={cert.id} fallback={cert.title} />
+                            <Tx
+                                k={`certificates.specs.${cert.id}`}
+                                fallback={cert.title}
+                            />
                         </h1>
 
                         <div className="spec-cert-info">
@@ -259,18 +263,6 @@ export default async function CertificateDetailPage({
                                                 </span>
                                             </div>
                                         </div>
-                                        {/* {course.skills.length > 0 && (
-                                            <div className="course-skills">
-                                                {course.skills.map((skill) => (
-                                                    <span
-                                                        className="course-skill"
-                                                        key={skill}
-                                                    >
-                                                        {skill}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        )} */}
                                         {course.credentialUrl &&
                                             course.credentialUrl !== '#' && (
                                                 <a

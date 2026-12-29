@@ -1,12 +1,3 @@
-@import './about.css';
-@import './skills.css';
-@import './experience.css';
-@import './projects.css';
-@import './projects-detail.css';
-@import './certificates.css';
-@import './contact.css';
-
-/* HIG: Respect reduced motion for section animations */
 @media (prefers-reduced-motion: reduce) {
     .education-card:hover,
     .project-card:hover,

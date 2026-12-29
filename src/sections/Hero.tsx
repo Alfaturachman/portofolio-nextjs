@@ -13,9 +13,7 @@ export default function Hero() {
     return (
         <section id="home" aria-label="Introduction">
             <div className="container">
-                {/* Profile card row */}
                 <div className="hero-profile-row hero-fade-in-1">
-                    {/* Profile body */}
                     <div className="hero-profile-body">
                         <div className="hero-avatar-wrap">
                             <Image
@@ -84,7 +82,6 @@ export default function Hero() {
                                 ))}
                             </nav>
 
-                            {/* CTA */}
                             <Link href="/projects" className="hero-cta-primary" id="hero-cta-projects">
                                 {t.hero.ctaProjects}
                             </Link>

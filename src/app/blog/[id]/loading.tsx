@@ -38,7 +38,6 @@ export default function BlogDetailLoading() {
 
                 <div className="blog-detail-content">
                     <div className="blog-detail-body">
-                        {/* Skeleton Paragraphs */}
                         {[1, 2, 3].map((paragraphIndex) => (
                             <div key={paragraphIndex} style={{ marginBottom: 32 }}>
                                 <div style={{ width: '100%', height: 16, marginBottom: 12, background: 'var(--border-subtle)', borderRadius: 4 }} />

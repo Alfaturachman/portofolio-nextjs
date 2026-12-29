@@ -65,12 +65,10 @@ function computeDuration(dateStr: string): { years: number; months: number } {
 // experiences.ts falls back to its English data until experience.json catches up.
 function ExperienceCard({
     exp,
-    isDefaultOpen,
     idx,
     hideDesc,
 }: {
     exp: ExpType;
-    isDefaultOpen: boolean;
     idx: number;
     hideDesc?: boolean;
 }) {
@@ -152,7 +150,6 @@ export default function Experience({
                         <ExperienceCard
                             key={idx}
                             exp={exp}
-                            isDefaultOpen={idx === 0}
                             idx={idx}
                             hideDesc={compact}
                         />

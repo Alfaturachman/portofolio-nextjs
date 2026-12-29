@@ -108,9 +108,7 @@ export default function Navbar() {
     }, [isMenuOpen, trapFocus]);
 
     const links = [
-        // { label: t.navbar.home, href: '/' },
         { label: t.navbar.portfolio, href: '/projects' },
-        // { label: t.navbar.skills, href: '/skills' },
         { label: t.navbar.experience, href: '/experience' },
         { label: t.navbar.publications, href: '/publications' },
         { label: t.navbar.certificates, href: '/certificates' },

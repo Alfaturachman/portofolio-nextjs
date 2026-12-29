@@ -8,10 +8,7 @@ export default function ViewAll({ href, label }: { href: string; label: string }
             <Link href={href} className="btn-view-all">
                 <span>{label}</span>
                 <div className="btn-view-all-circle">
-                    <FontAwesomeIcon
-                        icon={faArrowRight}
-                        className="btn-icon"
-                    />
+                    <FontAwesomeIcon icon={faArrowRight} />
                 </div>
             </Link>
         </div>

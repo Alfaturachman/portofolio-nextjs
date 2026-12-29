@@ -20,7 +20,6 @@ export default function ErrorFallback({
     const { t } = useI18n();
 
     useEffect(() => {
-        // Log the error to console/logging services
         console.error(`Error caught by ${moduleName} boundary:`, error);
     }, [error, moduleName]);
 

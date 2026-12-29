@@ -41,7 +41,6 @@ export default function BlogListLoading() {
 
                 <BlogHeader />
 
-                {/* Filter Navigation Skeleton */}
                 <div
                     className="blog-filter-nav"
                     style={{ display: 'flex', gap: 12, marginBottom: 32 }}
@@ -59,7 +58,6 @@ export default function BlogListLoading() {
                     ))}
                 </div>
 
-                {/* Blog Grid Skeleton */}
                 <div className="blog-grid">
                     {[1, 2, 3, 4].map((i) => (
                         <div
